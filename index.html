@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orion Control</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+
+    :root{
+        --bs-primary:#7c3aed;
+        --bg-dark:#0f172a;
+        --bg-card:rgba(255,255,255,0.05);
+    }
+
+    body{
+        font-family:'Inter',sans-serif;
+        background:linear-gradient(135deg,#0f172a,#020617);
+        color:white;
+        min-height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+        width:260px;
+        background:rgba(15,23,42,0.9);
+        border-right:1px solid rgba(255,255,255,0.06);
+        position:fixed;
+        top:0;
+        bottom:0;
+        padding:24px;
+    }
+
+    .sidebar h4{
+        font-weight:600;
+        margin-bottom:32px;
+    }
+
+    .sidebar a{
+        display:block;
+        color:#cbd5e1;
+        text-decoration:none;
+        margin-bottom:14px;
+        padding:10px;
+        border-radius:10px;
+        transition:.2s;
+    }
+
+    .sidebar a:hover{
+        background:rgba(124,58,237,.2);
+        color:white;
+    }
+
+    /* Main Content */
+    .main{
+        margin-left:260px;
+        padding:28px;
+    }
+
+    /* Glass Cards */
+    .glass-card{
+        background: var(--bg-card);
+        backdrop-filter: blur(12px);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:20px;
+        transition:.25s;
+    }
+
+    .glass-card:hover{
+        transform:translateY(-6px);
+    }
+
+    /* Header */
+    header{
+        position:sticky;
+        top:0;
+        z-index:10;
+        backdrop-filter: blur(8px);
+        background: rgba(17,24,39,0.7);
+        padding:18px;
+        border-radius:16px;
+        margin-bottom:26px;
+    }
+
+    /* Gradient Button */
+    .btn-gradient{
+        background:linear-gradient(135deg,#7c3aed,#4f46e5);
+        border:none;
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        font-weight:500;
+    }
+
+    .btn-gradient:hover{
+        opacity:.9;
+    }
+
+    /* KPI Box */
+    .kpi-icon{
+        background:rgba(124,58,237,.2);
+        padding:14px;
+        border-radius:12px;
+        font-size:20px;
+        width:48px;
+        text-align:center;
+    }
+
+    canvas{
+        max-height:320px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h4>🚀 Orion Control</h4>
+
+    <a href="#">Dashboard</a>
+    <a href="#">Delivery Pipeline</a>
+    <a href="#">Insights Hub</a>
+    <a href="#">Team</a>
+    <a href="#">Settings</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<header class="d-flex justify-content-between align-items-center">
+    <div>
+        <h5 class="mb-0">Operations Dashboard</h5>
+        <small class="text-secondary">Welcome back, Umar 👋</small>
+    </div>
+
+    <button class="btn-gradient">Create Report</button>
+</header>
+
+<!-- KPI Cards -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="text-secondary">Active Projects</small>
+                    <h2>24</h2>
+                </div>
+                <div class="kpi-icon">📁</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="text-secondary">Revenue</small>
+                    <h2>$18.4K</h2>
+                </div>
+                <div class="kpi-icon">💰</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="text-secondary">New Clients</small>
+                    <h2>12</h2>
+                </div>
+                <div class="kpi-icon">👥</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Chart -->
+<div class="glass-card p-4 mb-4">
+    <h5 class="mb-3">Growth Overview</h5>
+    <canvas id="growthChart"></canvas>
+</div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('growthChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+            label: 'Revenue',
+            data: [3,6,4,8,7,12],
+            borderColor:'#7c3aed',
+            backgroundColor:'rgba(124,58,237,0.2)',
+            tension:.4,
+            fill:true
+        }]
+    },
+    options: {
+        plugins:{
+            legend:{
+                labels:{color:'white'}
+            }
+        },
+        scales:{
+            x:{ticks:{color:'#cbd5e1'}},
+            y:{ticks:{color:'#cbd5e1'}}
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
